@@ -1,284 +1,735 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>עצים ישראל - התקנת פרקטים במרכז | פרקטים איכותיים לבית ולעסק</title>
-  <meta name="description" content="מחפשים התקנת פרקטים מקצועית? עצים ישראל מתמחים בפרקטים איכותיים כולל Quick Step. שירות במרכז ומודיעין. כנסו לפרטים.">
-
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>התקנת פרקטים במרכז ובמודיעין | עצים ישראל</title>
+  <meta name="description" content="עצים ישראל מתמחים בהתקנת פרקטים במרכז ובמודיעין, עם אולם תצוגה במושב חדיד ופתרונות גם לרכישה עצמית וגם להתקנה מלאה.">
+  <meta name="robots" content="index, follow" />
 
   <style>
+    :root {
+      --bg: #f7f5f1;
+      --bg-soft: #fcfbf8;
+      --text: #1f1f1f;
+      --muted: #5b5b5b;
+      --line: #e6dfd6;
+      --accent: #6d4c36;
+      --accent-dark: #4e3424;
+      --card: rgba(255,255,255,0.82);
+      --shadow: 0 14px 40px rgba(34, 26, 19, 0.08);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
     * {
       box-sizing: border-box;
+    }
+
+    html {
       scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      font-family: 'Heebo', sans-serif;
+      font-family: Arial, "Noto Sans Hebrew", "Rubik", sans-serif;
       font-size: 18px;
-      line-height: 1.6;
-      background: #f9f9f9;
-      color: #222;
+      line-height: 1.75;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(153, 120, 85, 0.07), transparent 25%),
+        linear-gradient(180deg, #fcfbf8 0%, #f7f5f1 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #111;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -50px;
+      right: 16px;
+      background: #111;
+      color: #fff;
+      padding: 12px 16px;
+      z-index: 9999;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin-inline: auto;
     }
 
     header {
       position: sticky;
       top: 0;
-      background: white;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
       z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(252, 251, 248, 0.9);
+      border-bottom: 1px solid rgba(109, 76, 54, 0.08);
     }
 
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    nav {
+    .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 88px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 170px;
+      height: auto;
+    }
+
+    .brand-text {
+      display: none;
     }
 
     nav ul {
-      list-style: none;
       display: flex;
-      gap: 20px;
-      padding: 0;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
       margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
-      color: #222;
-      font-weight: 500;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 18px;
     }
 
     nav a:hover {
-      color: #2d7a4f;
+      color: var(--accent-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-size: 18px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .action-btn.phone {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .action-btn.whatsapp {
+      background: #ffffff;
+      color: var(--accent-dark);
+      border-color: var(--line);
+    }
+
+    main {
+      overflow: hidden;
     }
 
     .hero {
-      background: linear-gradient(to bottom, #ffffff, #f3f6f4);
-      padding: 60px 20px;
-      text-align: center;
+      padding: 56px 0 34px;
     }
 
-    .hero h1 {
-      font-size: 36px;
-      margin-bottom: 15px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
     }
 
-    .hero p {
-      max-width: 700px;
-      margin: auto;
+    .hero-card,
+    .hero-image-wrap,
+    .info-card,
+    .service-card,
+    .gallery-card,
+    .contact-card,
+    .privacy-card {
+      background: var(--card);
+      border: 1px solid rgba(109, 76, 54, 0.08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
     }
 
-    .btn {
+    .hero-card {
+      padding: 42px;
+      position: relative;
+    }
+
+    .eyebrow {
       display: inline-block;
-      margin-top: 25px;
-      padding: 12px 28px;
-      background: #2d7a4f;
-      color: white;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: 0.3s;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(109, 76, 54, 0.08);
+      color: var(--accent-dark);
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-size: 18px;
     }
 
-    .btn:hover {
-      background: #256b43;
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
     }
 
-    section {
-      padding: 60px 20px;
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      margin-bottom: 18px;
     }
 
     h2 {
-      margin-bottom: 20px;
-      font-size: 28px;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 18px;
     }
 
-    .grid {
+    h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    p, li, address {
+      font-size: 18px;
+      color: var(--text);
+      margin-top: 0;
+    }
+
+    .lead {
+      font-size: 21px;
+      color: #2c2c2c;
+      max-width: 60ch;
+    }
+
+    .hero-points {
       display: grid;
-      gap: 30px;
+      gap: 10px;
+      padding: 0;
+      margin: 24px 0 28px;
+      list-style: none;
     }
 
-    .grid-2 {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    .hero-points li {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(109, 76, 54, 0.08);
     }
 
-    img {
+    .hero-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(78, 52, 36, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 18px;
+    }
+
+    .primary-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(78, 52, 36, 0.22);
+    }
+
+    .hero-note {
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .hero-image-wrap {
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .hero-image-wrap img {
       width: 100%;
-      border-radius: 10px;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    section {
+      padding: 28px 0;
     }
 
-    footer {
-      background: #1f1f1f;
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 24px;
     }
 
-    footer a {
-      color: #9be2b1;
+    .info-grid,
+    .services-grid,
+    .gallery-grid,
+    .contact-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .info-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+
+    .info-card,
+    .service-card,
+    .contact-card,
+    .privacy-card {
+      padding: 28px;
+    }
+
+    .service-card strong {
+      color: var(--accent-dark);
+    }
+
+    .gallery-card {
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .contact-list,
+    .service-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-list li,
+    .service-list li {
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(109, 76, 54, 0.08);
+      border-radius: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .contact-links a {
       text-decoration: none;
     }
 
-    .phone {
-      font-weight: bold;
-      color: #2d7a4f;
+    footer {
+      padding: 28px 0 48px;
     }
 
-    @media(max-width: 600px){
-      .hero h1 {
-        font-size: 28px;
+    .footer-box {
+      background: #1e1915;
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .footer-top p,
+    .footer-box p,
+    .footer-box a,
+    .footer-box address {
+      color: #f1ece6;
+      font-size: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .footer-links a:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .privacy-card a,
+    .footer-box a {
+      color: #fff;
+    }
+
+    @media (max-width: 1100px) {
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .hero-grid,
+      .info-grid,
+      .services-grid,
+      .gallery-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: flex-start;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+
+      .hero-card,
+      .info-card,
+      .service-card,
+      .contact-card,
+      .privacy-card {
+        padding: 22px;
+      }
+
+      .brand img {
+        width: 140px;
+      }
+
+      .header-actions,
+      .hero-links,
+      .contact-links,
+      .footer-links {
+        width: 100%;
+      }
+
+      .action-btn,
+      .primary-link,
+      .footer-links a {
+        width: 100%;
       }
     }
   </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
 
-<header>
-  <div class="container">
-    <nav aria-label="תפריט ראשי">
-      <div><strong>עצים ישראל</strong></div>
-      <ul>
-        <li><a href="#about">מי אנחנו</a></li>
-        <li><a href="#services">השירותים</a></li>
-        <li><a href="#quickstep">Quick Step</a></li>
-        <li><a href="#contact">יצירת קשר</a></li>
-      </ul>
-      <div class="phone">052-304-6666</div>
-    </nav>
-  </div>
-</header>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#top" aria-label="עצים ישראל - חזרה לראש הדף">
+        <img src="etzim-logo-2-1.png" alt="לוגו עצים ישראל">
+        <span class="brand-text">עצים ישראל</span>
+      </a>
 
-<section class="hero">
-  <div class="container">
-    <h1>התקנת פרקטים ברמה אחרת</h1>
-    <p>
-      עצים ישראל מתמחים בהתאמה והתקנה של פרקטים איכותיים לבית ולעסק, עם ניסיון בשטח ודיוק בפרטים הקטנים.
-    </p>
+      <nav aria-label="תפריט ראשי">
+        <ul>
+          <li><a href="#about">על השירות</a></li>
+          <li><a href="#options">אפשרויות רכישה</a></li>
+          <li><a href="#quickstep">פרקטי Quick Step</a></li>
+          <li><a href="#gallery">תמונות</a></li>
+          <li><a href="#contact">יצירת קשר</a></li>
+        </ul>
+      </nav>
 
-    <!-- הקישור היחיד -->
-    <a href="https://etzim-israel.co.il/parquet-installation/" class="btn">
-      התקנת פרקטים
-    </a>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container grid grid-2">
-    <div>
-      <h2>עצים ישראל – ניסיון שמרגישים ברגליים</h2>
-      <p>
-        אנחנו משלבים בין חנות פרקטים מקצועית לבין שירות התקנה מלא, עם דגש על התאמה מדויקת לצרכים שלכם.
-      </p>
-      <p>
-        באולם התצוגה שלנו במושב חדיד תוכלו להתרשם ממבחר פרקטים – בתיאום מראש בלבד.
-      </p>
+      <div class="header-actions">
+        <a class="action-btn phone" href="tel:0523046666" aria-label="התקשרו לעצים ישראל 052-304-6666">טלפון 052-304-6666</a>
+        <a class="action-btn whatsapp" href="https://wa.me/972523046666" target="_blank" rel="noopener" aria-label="שלחו וואטסאפ לעצים ישראל">וואטסאפ</a>
+      </div>
     </div>
+  </header>
 
-    <img src="parquet-in-modiin.jpg" alt="התקנת פרקט בבית מודרני">
-  </div>
-</section>
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">עצים ישראל | פרקטים והתקנות</div>
+          <h1>התקנת פרקטים במרכז ובמודיעין עם התאמה מדויקת לבית, למשרד ולחללים מסחריים</h1>
+          <p class="lead">
+            עצים ישראל מתמחים בפרקטים ובהתקנה מקצועית, עם שילוב נכון בין בחירת חומר איכותי, התאמה לחלל, עבודה נקייה וגימור שמרגישים בעין ובשימוש היומיומי.
+          </p>
 
-<section id="services">
-  <div class="container">
-    <h2>איך זה עובד?</h2>
+          <ul class="hero-points" aria-label="יתרונות מרכזיים">
+            <li>שירות התקנת פרקטים לכל מחוז המרכז ומודיעין.</li>
+            <li>אולם תצוגה במושב חדיד בתיאום מראש בלבד.</li>
+            <li>התמחות מיוחדת בפרקטים בלגיים של Quick Step.</li>
+            <li>אפשרות לרכוש פרקט בלבד או פרקט כולל התקנה מקצועית.</li>
+          </ul>
 
-    <div class="grid grid-2">
+          <div class="hero-links">
+            <a class="primary-link" href="https://etzim-israel.co.il/parquet-installation/" target="_blank" rel="noopener">התקנת פרקטים</a>
+          </div>
 
-      <div class="card">
-        <h3>התקנה עצמית</h3>
+          <p class="hero-note">
+            מחפשים פתרון מסודר, אסתטי ועמיד לאורך זמן? אצלנו תוכלו לבחור אם לבצע התקנה עצמית עם הדרכה קצרה, או לקבל מעטפת מלאה כולל התקנה מקצועית.
+          </p>
+        </div>
+
+        <div class="hero-image-wrap">
+          <img src="התקנת-פרקט-לסטודיו-פילאטיס-בפתח-תקווה.jpg" alt="התקנת פרקט בסטודיו פילאטיס">
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>כשבוחרים פרקט, לא בוחרים רק חומר אלא גם את רמת הביצוע</h2>
+          <p>
+            התקנת פרקט טובה מתחילה הרבה לפני יום העבודה עצמו. צריך להבין את סוג החלל, את רמת השימוש, את האופי העיצובי, את סוג התשתית ואת סוג הפרקט שמתאים באמת למקום. עצים ישראל מביאים את כל זה יחד, ולכן הלקוחות מקבלים לא רק מוצר יפה אלא פתרון שמרגיש נכון גם בטווח הארוך.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>חנות פרקטים עם ניסיון מעשי</h3>
+            <p>
+              עצים ישראל היא לא רק כתובת לרכישת פרקטים, אלא מקום שמכיר את העבודה בשטח. השילוב בין אולם תצוגה, ידע מקצועי וניסיון בהתקנות מאפשר לכם לקבל החלטה נכונה יותר, בלי ניחושים ובלי בחירות לא מדויקות.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>אולם תצוגה במושב חדיד</h3>
+            <p>
+              באולם התצוגה תוכלו להתרשם מהגוונים, מהטקסטורות ומהתחושה האמיתית של הפרקטים. ההגעה היא בתיאום מראש בלבד, כדי לאפשר יחס אישי, זמן מסודר ומענה מקצועי אמיתי למי שמגיע לבחור פרקט ברצינות.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="options">
+      <div class="container">
+        <div class="section-head">
+          <h2>שתי אפשרויות ברורות, לפי רמת הניסיון והצורך שלכם</h2>
+          <p>
+            לא כל לקוח מחפש את אותו פתרון. יש מי שמגיע עם רקע, כלים ויכולת עבודה בסיסית, ויש מי שמעדיף לקבל תוצאה מלאה בלי להתעסק בתהליך. לכן עצים ישראל מציעים שתי דרכי רכישה מסודרות.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>רכישת פרקט או קיט להתקנה עצמית</h3>
+            <p>
+              האפשרות הזאת מתאימה בעיקר למי שכבר יש לו רקע בסיסי, הבנה טכנית וכלים מתאימים. תקבלו הדרכה קצרה וממוקדת של כ-15 דקות, כדי להבין את עקרונות ההתקנה בצורה מסודרת. זו לא מסגרת שמיועדת למי שמגיע ללא שום ניסיון קודם.
+            </p>
+            <ul class="service-list">
+              <li><strong>מתאים ל:</strong> מי שיש לו ידע בסיסי בעבודה וכלים זמינים.</li>
+              <li><strong>כולל:</strong> רכישת פרקט או קיט והדרכה קצרה במקום.</li>
+              <li><strong>חשוב לדעת:</strong> ההדרכה היא הכוונה ממוקדת, לא קורס מלא מאפס.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>רכישת פרקט כולל שירות התקנה</h3>
+            <p>
+              מי שמעדיף שקט, דיוק ונראות מוקפדת יכול לבחור ברכישת פרקט יחד עם שירות התקנה. כך אתם נהנים גם מבחירת מוצר מתאים וגם מביצוע מקצועי שמכוון לגימור ישר, נקי ומכובד, בהתאם לסטנדרט שהחלל דורש.
+            </p>
+            <ul class="service-list">
+              <li><strong>מתאים ל:</strong> בתים פרטיים, משרדים, קליניקות ועסקים.</li>
+              <li><strong>כולל:</strong> אספקת פרקט ושירות התקנה.</li>
+              <li><strong>יתרון:</strong> חיסכון בזמן, פחות טעויות, ותוצאה מסודרת יותר.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstep">
+      <div class="container">
+        <div class="section-head">
+          <h2>התמחות מיוחדת בפרקטים של Quick Step</h2>
+          <p>
+            לעצים ישראל יש התמחות מיוחדת בפרקטים של Quick Step, מותג בלגי מוכר שמזוהה עם איכות, עמידות ורמת גימור גבוהה. אלו פרקטים שמתאימים למי שמחפש מראה מוקפד לצד תחושת יציבות ושימוש יומיומי נוח לאורך זמן.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>למה הרבה לקוחות בוחרים Quick Step</h3>
+            <p>
+              פרקטים בלגיים של Quick Step נחשבים לפתרון מבוקש בזכות השילוב בין מראה מרשים, חוזק טוב והתאמה למגוון רחב של סגנונות עיצוב. כאשר בוחרים נכון את הדגם ומתקינים אותו בצורה מקצועית, מתקבלת תוצאה שמחזיקה יפה גם בשגרה אינטנסיבית.
+            </p>
+          </div>
+
+          <div class="gallery-card">
+            <img src="התקנת-פרקט-פישבון-quick-step-vinyl-2.jpg" alt="פרקט פישבון Quick Step בחלל מעוצב">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>דוגמאות לחללים שבהם פרקט משנה את כל התחושה</h2>
+          <p>
+            פרקט מתאים לא רק לבתים פרטיים. הוא יכול להשתלב נהדר גם בסטודיו, במשרד, בקליניקה ובחדרי מגורים, כל עוד בוחרים נכון את הסוג, הטון וההתקנה.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="parquet-in-modiin.jpg" alt="פרקט איכותי במשרד מודרני">
+          </figure>
+          <figure class="gallery-card">
+            <img src="התקנת-פרקט-לסטודיו-פילאטיס-בפתח-תקווה.jpg" alt="פרקט בסטודיו פילאטיס עם מראה נקי ומודרני">
+          </figure>
+          <figure class="gallery-card">
+            <img src="התקנת-פרקט-פישבון-quick-step-vinyl-2.jpg" alt="פרקט פישבון בגוון חם בחלל פנים">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h2>יצירת קשר</h2>
+          <ul class="contact-list">
+            <li><strong>טלפון:</strong> 052-304-6666</li>
+            <li><strong>וואטסאפ:</strong> 052-304-6666</li>
+            <li><strong>אזור שירות:</strong> מחוז המרכז ומודיעין</li>
+            <li><strong>כתובת אולם תצוגה:</strong> האירוס 1, מושב חדיד</li>
+            <li><strong>הגעה:</strong> בתיאום מראש בלבד</li>
+          </ul>
+
+          <div class="contact-links">
+            <a class="action-btn phone" href="tel:0523046666" aria-label="התקשרו עכשיו לעצים ישראל">התקשרו עכשיו</a>
+            <a class="action-btn whatsapp" href="https://wa.me/972523046666" target="_blank" rel="noopener" aria-label="שלחו הודעת וואטסאפ לעצים ישראל">שלחו וואטסאפ</a>
+          </div>
+        </div>
+
+        <div class="privacy-card">
+          <h2>למי זה מתאים?</h2>
+          <p>
+            השירות מתאים ללקוחות פרטיים, לבעלי משרדים, למעצבים, למשפצים ולכל מי שמחפש פרקט איכותי יחד עם ליווי מקצועי ואפשרות לבחור בין רכישה בלבד לבין שירות מלא כולל התקנה.
+          </p>
+          <p>
+            אם חשוב לכם לראות את האפשרויות בעיניים, להבין מה מתאים לחלל שלכם ולקבל מענה מקצועי ולא כללי, עצים ישראל נותנים בדיוק את השילוב הזה.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box">
+        <div class="footer-top">
+          <div>
+            <p><strong>עצים ישראל</strong></p>
+            <address>האירוס 1, מושב חדיד | אולם תצוגה בתיאום מראש בלבד</address>
+            <p>אזור שירות: מחוז המרכז ומודיעין</p>
+          </div>
+
+          <div class="footer-links">
+            <a href="tel:0523046666" aria-label="טלפון לעצים ישראל">טלפון: 052-304-6666</a>
+            <a href="https://wa.me/972523046666" target="_blank" rel="noopener" aria-label="וואטסאפ לעצים ישראל">וואטסאפ</a>
+          </div>
+        </div>
+
         <p>
-          רכישת פרקט או קיט + הדרכה קצרה של כ-15 דקות.
-          מתאים למי שיש ניסיון בסיסי וכלים.
+          אנו מכבדים את פרטיות המשתמשים באתר זה. דף הנחיתה אינו כולל טפסי השארת פרטים ואינו אוסף מידע אישי באופן ישיר. ייתכן ונעשה שימוש בכלי סטטיסטיקה וניתוח תנועה כגון cookies לצורך שיפור חוויית המשתמש.
+        </p>
+
+        <p>
+          האתר מאוחסן ומופעל באמצעות פלטפורמת github, וייתכן כי נתונים טכניים נאספים בהתאם למדיניות הפלטפורמה. ניתן לעיין במדיניות הפרטיות של github בקישור הבא:
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">מדיניות הפרטיות של GitHub</a>
         </p>
       </div>
-
-      <div class="card">
-        <h3>שירות התקנה מלא</h3>
-        <p>
-          רכישת פרקט כולל התקנה מקצועית עד גימור מושלם,
-          בלי להתעסק בפרטים.
-        </p>
-      </div>
-
     </div>
-  </div>
-</section>
-
-<section id="quickstep">
-  <div class="container grid grid-2">
-    <img src="התקנת-פרקט-פישבון-quick-step-vinyl-2.jpg" alt="פרקט קוויק סטפ איכותי">
-
-    <div>
-      <h2>מומחים בפרקטים Quick Step</h2>
-      <p>
-        פרקטים בלגיים איכותיים, עמידים במיוחד ומתאימים לשימוש יומיומי.
-      </p>
-      <p>
-        שילוב של עיצוב, חוזק ותחזוקה נוחה – פתרון אידיאלי לבית ולעסק.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container grid grid-2">
-    <div>
-      <h2>עבודה מדויקת בשטח</h2>
-      <p>
-        התקנת פרקט דורשת ניסיון, תכנון נכון והתאמה לסוג המבנה.
-      </p>
-      <p>
-        אנחנו עובדים נקי, מדויק ובסטנדרט גבוה – בלי קיצורי דרך.
-      </p>
-    </div>
-
-    <img src="התקנת-פרקט-לסטודיו-פילאטיס-בפתח-תקווה.jpg" alt="פרקט בסטודיו פילאטיס">
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <h2>יצירת קשר</h2>
-
-    <p><strong>טלפון / וואטסאפ:</strong> 052-304-6666</p>
-    <p><strong>אזור שירות:</strong> מחוז המרכז ומודיעין</p>
-    <p><strong>כתובת:</strong> האירוס 1, מושב חדיד (בתיאום מראש)</p>
-
-  </div>
-</section>
-
-<footer>
-  <p>עצים ישראל | טלפון: 052-304-6666</p>
-
-  <p style="margin-top:20px; font-size:16px;">
-    אנו מכבדים את פרטיות המשתמשים באתר זה. דף הנחיתה אינו כולל טפסי השארת פרטים ואינו אוסף מידע אישי באופן ישיר.
-    ייתכן ונעשה שימוש בכלי סטטיסטיקה (cookies) לצורך שיפור חוויית המשתמש.
-  </p>
-
-  <p style="font-size:16px;">
-    האתר מאוחסן באמצעות GitHub.
-    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">
-      למדיניות הפרטיות
-    </a>
-  </p>
-</footer>
-
+  </footer>
 </body>
 </html>
